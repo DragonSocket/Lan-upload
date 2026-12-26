@@ -20,8 +20,10 @@ fi
 source_dir=$(cd -- "$(dirname -- "$0")" && pwd)
 destination="$HOME/.local/share/lan-upload"
 unit_dir="$HOME/.config/systemd/user"
-install -d -m 755 "$destination" "$unit_dir"
-install -m 644 "$source_dir/server.py" "$destination/server.py"
+install -d -m 755 "$destination" "$destination/web" "$destination/vendor" "$unit_dir"
+install -m 644 "$source_dir/server.py" "$source_dir/qr_display.py" "$destination/"
+install -m 644 "$source_dir/web/index.html" "$source_dir/web/style.css" "$source_dir/web/app.js" "$destination/web/"
+install -m 644 "$source_dir/vendor/qrcodegen.py" "$destination/vendor/"
 
 cat > "$unit_dir/lan-upload.service" <<EOF
 [Unit]

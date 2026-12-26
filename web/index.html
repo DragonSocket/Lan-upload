@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Передача файлов</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-require-code="__REQUIRE_CODE__">
+<header>
+  <div>
+    <span class="brand" aria-hidden="true"></span>
+    <strong>Передача файлов</strong>
+    <span class="network">Локальная сеть</span>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">☾ <span>Тёмная тема</span></button>
+  </div>
+</header>
+<main>
+<h1>На рабочий стол сервера</h1>
+<p>Выберите файлы на своём устройстве и отправьте их на компьютер с РЕД ОС.</p>
+<section class="panel" aria-label="Загрузка файлов">
+<div id="access" hidden>
+<label class="label" for="code">Код доступа</label>
+<input id="code" type="password" autocomplete="off" placeholder="Код из терминала сервера">
+</div>
+<input id="picker" type="file" multiple hidden>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Выбрать файлы"><span class="upload-icon" aria-hidden="true">↑</span><strong>Перетащите файлы сюда</strong><p>или <span class="browse">выберите файлы</span> с устройства</p></div>
+<ul id="files" class="files"></ul>
+<div class="summary"><div id="status" class="status" role="status" aria-live="polite">Нет выбранных файлов</div><button id="send" class="send" disabled>Отправить</button></div>
+</section>
+<footer>Передача в одну сторону · Файлы с одинаковыми именами сохраняются отдельно</footer>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
